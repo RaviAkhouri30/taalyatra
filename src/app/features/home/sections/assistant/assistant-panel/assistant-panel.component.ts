@@ -13,6 +13,7 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 import { IconName } from '@shared/enums/icon-name.enum';
 import { AssistantMessagesComponent } from '../assistant-messages/assistant-messages.component';
 import { type AssistantModel, type IChatMessage } from '../assistant.model';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** Rendered avatar size in px (the logo file is 156 px square). */
 const AVATAR_SIZE = 46;
@@ -27,7 +28,13 @@ export const ASSISTANT_AI_NOTE =
 
 @Component({
   selector: 'app-assistant-panel',
-  imports: [AssistantMessagesComponent, IconComponent, NgOptimizedImage, ReactiveFormsModule],
+  imports: [
+    ExternalLinkDirective,
+    AssistantMessagesComponent,
+    IconComponent,
+    NgOptimizedImage,
+    ReactiveFormsModule,
+  ],
   templateUrl: './assistant-panel.component.html',
   styleUrl: './assistant-panel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

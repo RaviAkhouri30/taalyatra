@@ -118,7 +118,7 @@
       <button appButton type="submit" [disabled]="sending()">
         {{ sending() ? text.sending : text.submit }}
       </button>
-      <a appButton [variant]="buttonVariant.Ghost" [href]="whatsAppHref()"
+      <a appButton [variant]="buttonVariant.Ghost" [appHref]="whatsAppHref()"
         ><app-icon [name]="whatsAppIcon" [size]="18" /> {{ text.whatsApp }}</a
       >
     </div>

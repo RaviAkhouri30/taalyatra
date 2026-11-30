@@ -8,6 +8,7 @@ import { type IProposalFormCopyDto } from '../i-contact';
 import { type ProposalControls } from '../proposal-form';
 import { PROPOSAL_MAX_LENGTH } from '../proposal-limits.constants';
 import { ProposalStatus } from '../proposal-status.enum';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** Fields that can show an inline error. */
 type CheckedField = 'name' | 'phone' | 'email';
@@ -18,7 +19,7 @@ type CheckedField = 'name' | 'phone' | 'email';
  */
 @Component({
   selector: 'app-proposal-form',
-  imports: [ButtonDirective, IconComponent, ReactiveFormsModule],
+  imports: [ExternalLinkDirective, ButtonDirective, IconComponent, ReactiveFormsModule],
   templateUrl: './proposal-form.component.html',
   styleUrl: './proposal-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

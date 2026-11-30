@@ -75,7 +75,7 @@
                 {{ model.isIdle() ? content.buttons.start : content.buttons.restart }}
               </button>
               @if (model.canShare()) {
-                <a appButton [variant]="buttonVariant.Ghost" [href]="model.shareUrl()">{{
+                <a appButton [variant]="buttonVariant.Ghost" [appHref]="model.shareUrl()">{{
                   content.buttons.share
                 }}</a>
                 <a

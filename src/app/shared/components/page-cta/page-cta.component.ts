@@ -5,6 +5,7 @@ import { ButtonVariant } from '@shared/enums/button-variant.enum';
 import { LinkKind } from '@shared/enums/link-kind.enum';
 import { PageCtaSize } from '@shared/enums/variant.enums';
 import { type SiteLink } from '@shared/interfaces/i-site-link';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /**
  * A page's call to action: an optional centred heading and line, then a solid and a ghost button.
@@ -12,7 +13,7 @@ import { type SiteLink } from '@shared/interfaces/i-site-link';
  */
 @Component({
   selector: 'app-page-cta',
-  imports: [ButtonDirective, RouterLink],
+  imports: [ExternalLinkDirective, ButtonDirective, RouterLink],
   templateUrl: './page-cta.component.html',
   styleUrl: './page-cta.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

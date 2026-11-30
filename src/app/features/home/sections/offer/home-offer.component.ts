@@ -11,6 +11,7 @@ import { ButtonVariant } from '@shared/enums/button-variant.enum';
 import { PageAnchor } from '@shared/enums/page-anchor.enum';
 import { HomeOfferViewModel } from './home-offer.view-model';
 import { type OfferModel } from './offer.model';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /**
  * Seasonal offer band (design `#diwali`): the festival's colours and animation (2.16.0), the
@@ -19,6 +20,7 @@ import { type OfferModel } from './offer.model';
 @Component({
   selector: 'app-home-offer',
   imports: [
+    ExternalLinkDirective,
     ButtonDirective,
     FestivalIconComponent,
     FestivalLookDirective,

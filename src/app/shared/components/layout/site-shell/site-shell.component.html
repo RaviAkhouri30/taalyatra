@@ -32,4 +32,6 @@
     }
   }
   <app-toast-host />
+  <!-- Read out by every link that opens a new tab, through aria-describedby; never shown. -->
+  <span [id]="newTabHint.id" hidden>{{ newTabHint.text }}</span>
 </div>

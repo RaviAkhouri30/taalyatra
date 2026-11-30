@@ -12,10 +12,10 @@
           <a appButton [routerLink]="hero.proposal.route" [fragment]="hero.proposal.fragment">{{
             hero.proposal.label
           }}</a>
-          <a appButton [variant]="buttonVariant.Ghost" [href]="hero.whatsApp.href">{{
+          <a appButton [variant]="buttonVariant.Ghost" [appHref]="hero.whatsApp.href">{{
             hero.whatsApp.label
           }}</a>
-          <a appButton [variant]="buttonVariant.Ghost" [href]="hero.call.href">{{
+          <a appButton [variant]="buttonVariant.Ghost" [appHref]="hero.call.href">{{
             hero.call.label
           }}</a>
         </div>

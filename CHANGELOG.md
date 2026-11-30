@@ -6,6 +6,14 @@ See [docs/versioning.md](docs/versioning.md).
 
 ## [Unreleased]
 
+## [2.16.1] - 2026-11-28
+
+### Fixed
+
+- **Links to other sites open in a new tab**, so the site stays open behind them: Instagram (the Follow button, the
+  posts, the gallery's link), WhatsApp, YouTube, maps, the social icons, press links and the footer credit. Calls,
+  emails and the site's own pages open as before. Screen readers say that a link opens in a new tab.
+
 ## [2.16.0] - 2026-11-23
 
 ### Added

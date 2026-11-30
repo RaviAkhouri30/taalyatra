@@ -9,6 +9,7 @@ import { PromoBadgeComponent } from '@shared/components/layout/promo-badge/promo
 import { ToastHostComponent } from '@shared/components/layout/toast-host/toast-host.component';
 import { UtilityBarComponent } from '@shared/components/layout/utility-bar/utility-bar.component';
 import { WhatsAppFabComponent } from '@shared/components/layout/whatsapp-fab/whatsapp-fab.component';
+import { NEW_TAB_HINT, NEW_TAB_HINT_ID } from '@shared/constants/new-tab.constants';
 import { type IShellState } from '@shared/interfaces/i-shell-state';
 import { SiteShellViewModel } from './site-shell.view-model';
 
@@ -36,4 +37,6 @@ import { SiteShellViewModel } from './site-shell.view-model';
 })
 export class SiteShellComponent extends BaseComponent<IShellState> {
   protected override readonly model = inject(SiteShellViewModel);
+  /** The hidden note that links opening a new tab point to (`ExternalLinkDirective`). */
+  protected readonly newTabHint = { id: NEW_TAB_HINT_ID, text: NEW_TAB_HINT } as const;
 }

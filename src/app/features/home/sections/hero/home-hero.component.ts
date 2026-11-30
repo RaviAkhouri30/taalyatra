@@ -6,6 +6,7 @@ import { ButtonDirective } from '@shared/directives/button.directive';
 import { ButtonVariant } from '@shared/enums/button-variant.enum';
 import { type HeroModel } from './hero.model';
 import { HomeHeroViewModel } from './home-hero.view-model';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** Alt text of the animated drum illustration (it is informative, not decorative). */
 const STAGE_ALT =
@@ -18,7 +19,7 @@ const STAGE_ALT =
  */
 @Component({
   selector: 'app-home-hero',
-  imports: [ButtonDirective, NgOptimizedImage, RouterLink],
+  imports: [ExternalLinkDirective, ButtonDirective, NgOptimizedImage, RouterLink],
   templateUrl: './home-hero.component.html',
   styleUrl: './home-hero.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

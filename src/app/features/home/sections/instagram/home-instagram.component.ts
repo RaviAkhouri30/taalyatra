@@ -11,11 +11,13 @@ import { IconName } from '@shared/enums/icon-name.enum';
 import { PageAnchor } from '@shared/enums/page-anchor.enum';
 import { HomeInstagramViewModel } from './home-instagram.view-model';
 import { type IInstagramDto } from './i-instagram';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** Instagram grid (design `#insta`): recent posts and a follow link. */
 @Component({
   selector: 'app-home-instagram',
   imports: [
+    ExternalLinkDirective,
     FoldComponent,
     ButtonDirective,
     IconComponent,

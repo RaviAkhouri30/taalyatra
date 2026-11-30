@@ -39,6 +39,9 @@ so it renders in one pass. Page chrome lives in
 - One **container** component per route. It owns the ViewModel and composes **presentational**
   children, which take signal `input()`s and emit `output()`s and have no injected services.
 - Layout components (`layout/`) such as header, footer and nav sit in the App shell around the outlet.
+- A public link whose address may leave the site uses `[appHref]` (`ExternalLinkDirective`, 2.16.1) instead of
+  `[href]`. Another site's `http(s)` page opens in a new tab with `rel="noopener noreferrer"` and points to the
+  shell's hidden "Opens in a new tab" note. This site's pages, `tel:` and `mailto:` stay in the tab.
 - Update this tree whenever a route or component is added.
 
 ## Image field (1.7.0)
