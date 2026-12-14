@@ -1,0 +1,48 @@
+@if (model.data(); as page) {
+  <app-page-hero
+    [eyebrow]="page.hero.eyebrow"
+    [title]="page.hero.title"
+    [highlight]="page.hero.highlight"
+    [lead]="page.hero.lead"
+  />
+  <section class="sec policy-sec">
+    <div class="wrap policy">
+      <div class="policy-bar">
+        <p class="updated">{{ page.updated }}</p>
+        <div class="download">
+          <button appButton type="button" [variant]="ghost" (click)="onDownload()">
+            {{ page.download }}
+          </button>
+          <p class="hint">{{ page.downloadHint }}</p>
+        </div>
+      </div>
+      <section class="part contact" aria-labelledby="privacy-contact">
+        <h2 class="d" id="privacy-contact">{{ page.contact.title }}</h2>
+        <p>{{ page.contact.text }}</p>
+        <address>
+          <b>{{ page.contact.name }}</b>
+          <span>{{ page.contact.business }}</span>
+          <span>{{ page.contact.address }}</span>
+          @if (page.contact.mailLink; as mail) {
+            <a [href]="mail">{{ page.contact.email }}</a>
+          }
+        </address>
+      </section>
+      @for (section of page.sections; track $index) {
+        <section class="part" [attr.aria-labelledby]="'privacy-part-' + $index">
+          <h2 class="d" [id]="'privacy-part-' + $index">{{ section.heading }}</h2>
+          @for (paragraph of section.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+          @if (section.points.length > 0) {
+            <ul>
+              @for (point of section.points; track $index) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    </div>
+  </section>
+}

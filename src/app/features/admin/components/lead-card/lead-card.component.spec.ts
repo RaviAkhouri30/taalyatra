@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Lead, LeadStatus } from '../../models/lead.model';
+import { ANONYMISED_TITLE, Lead, LeadStatus } from '../../models/lead.model';
 import { LeadCardComponent } from './lead-card.component';
 
 describe('LeadCardComponent', () => {
@@ -13,9 +13,9 @@ describe('LeadCardComponent', () => {
     status: 'contacted',
   });
 
-  function render(confirming = false) {
+  function render(confirming = false, shown: Lead = lead) {
     const fixture = TestBed.createComponent(LeadCardComponent);
-    fixture.componentRef.setInput('lead', lead);
+    fixture.componentRef.setInput('lead', shown);
     fixture.componentRef.setInput('confirming', confirming);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
@@ -88,5 +88,23 @@ describe('LeadCardComponent', () => {
 
     expect(element.textContent).not.toContain('Remove');
     expect(element.querySelector('.lc-by')?.textContent).toBe('Won by you');
+  });
+
+  it('should say the details were removed, with no contact links, when the lead is anonymised', () => {
+    const anonymised = new Lead('b', {
+      name: '',
+      phone: '',
+      email: '',
+      message: '',
+      eventType: 'Corporate',
+      anonymisedAt: '2027-12-20T05:00:00.000Z',
+    });
+
+    const { element } = render(true, anonymised);
+
+    expect(element.querySelector('h2')?.textContent).toBe(ANONYMISED_TITLE);
+    expect(element.querySelectorAll('.lc-contact a')).toHaveLength(0);
+    expect(element.querySelector('.lc-message')).toBeNull();
+    expect(element.querySelector('.lc-confirm p')?.textContent).toContain('This removes this lead');
   });
 });

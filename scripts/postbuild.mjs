@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 const DIST = 'dist/taal-yatra/browser';
 // Keep in step with the public routes in src/app/app.routes.ts (admin is never listed).
-const PUBLIC_ROUTES = ['/', '/videos', '/team', '/shows', '/achievements'];
+const PUBLIC_ROUTES = ['/', '/videos', '/team', '/shows', '/achievements', '/privacy'];
 // A string only the Firestore SDK's chunk contains; finds it whatever its hashed file name.
 const FIRESTORE_MARKER = 'firestore.googleapis.com';
 

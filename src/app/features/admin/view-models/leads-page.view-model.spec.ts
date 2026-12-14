@@ -7,11 +7,15 @@ import { LeadsService } from '../services/leads.service';
 import { provideEditorTesting } from '../testing/editor-testing';
 import { LEAD_MESSAGES, LeadsPageViewModel } from './leads-page.view-model';
 
+const ASHA_SENT = Date.parse('2026-10-02T05:00:00Z') / 1000;
+const RAVI_SENT = Date.parse('2026-10-01T05:00:00Z') / 1000;
+
 describe('LeadsPageViewModel', () => {
   function setUp() {
+    // A few weeks before EDITOR_NOW, so neither is old enough to lose its details (0032).
     const testing = provideEditorTesting({
-      'proposals/a': { name: 'Asha', eventType: 'Corporate', createdAt: { seconds: 2 } },
-      'proposals/b': { name: 'Ravi', eventType: 'Wedding', createdAt: { seconds: 1 } },
+      'proposals/a': { name: 'Asha', eventType: 'Corporate', createdAt: { seconds: ASHA_SENT } },
+      'proposals/b': { name: 'Ravi', eventType: 'Wedding', createdAt: { seconds: RAVI_SENT } },
     });
     const show = vi.fn();
     TestBed.configureTestingModule({

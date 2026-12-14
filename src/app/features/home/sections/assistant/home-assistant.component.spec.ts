@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { SITE_CHAT_LOADER } from '@core/backends/ai/site-chat-loader.token';
 import { SiteChatRole } from '@core/enums/site-chat-role.enum';
@@ -17,7 +18,11 @@ describe('HomeAssistantComponent', () => {
   function render(body: unknown = HOME.assistant, chat: ISiteChat = NO_CHAT) {
     const backend = stubBackend(body);
     TestBed.configureTestingModule({
-      providers: [backend.provider, { provide: SITE_CHAT_LOADER, useValue: () => of(chat) }],
+      providers: [
+        provideRouter([]),
+        backend.provider,
+        { provide: SITE_CHAT_LOADER, useValue: () => of(chat) },
+      ],
     });
     const fixture = TestBed.createComponent(HomeAssistantComponent);
     fixture.detectChanges();
@@ -131,6 +136,12 @@ describe('HomeAssistantComponent', () => {
     click(toggle());
     click(element.querySelector<HTMLButtonElement>('.chat-h button')!);
     expect(panel().classList).not.toContain('open');
+  });
+
+  it('should link the privacy policy from the AI note', () => {
+    const { element } = render();
+
+    expect(element.querySelector('.chat-note a')?.getAttribute('href')).toBe('/privacy');
   });
 
   it('should ignore Escape while the panel is closed', () => {

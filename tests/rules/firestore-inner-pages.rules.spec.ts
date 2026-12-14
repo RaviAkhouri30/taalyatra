@@ -19,6 +19,8 @@ const INNER_PAGES: readonly (readonly [page: string, editorPage: string])[] = [
   ['team', 'team'],
   ['shows', 'shows'],
   ['achievements', 'achievements'],
+  // 0032: the privacy policy, on its own editor page.
+  ['privacy', 'privacy'],
 ];
 
 /** @returns The page as stored, with a new heading. */
@@ -30,7 +32,15 @@ function changed(page: string, title = 'A new title'): Fields {
 /** @returns Each page's stored title and description, all empty but `change`. */
 function seo(change: Fields = {}): Fields {
   const empty = { title: '', description: '' };
-  return { home: empty, videos: empty, team: empty, shows: empty, achievements: empty, ...change };
+  return {
+    home: empty,
+    videos: empty,
+    team: empty,
+    shows: empty,
+    achievements: empty,
+    privacy: empty,
+    ...change,
+  };
 }
 
 const FIRST = '2026-11-22T12-00-00-000Z';

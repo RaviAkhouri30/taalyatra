@@ -37,7 +37,7 @@ describe('FooterComponent', () => {
 
     expect(texts(element, '.heading')).toEqual(['Experiences', 'Explore', 'Visit us']);
     expect(element.querySelector('.domain')?.textContent).toBe('taalyatra.in');
-    expect(texts(element, '.fbot-links a')).toEqual(['Admin', 'Back to top ↑']);
+    expect(texts(element, '.fbot-links a')).toEqual(['Privacy', 'Admin', 'Back to top ↑']);
   });
 
   it.each([
@@ -48,6 +48,17 @@ describe('FooterComponent', () => {
 
     expect(credit?.textContent).toContain('Developed with love by');
     expect(credit?.querySelector('a')?.getAttribute('href')).toBe(SITE.credit?.url);
+  });
+
+  it.each([
+    ['compact', PAGE_CHROME],
+    ['full', HOME_CHROME],
+  ])('should link the privacy policy when the %s footer shows', (_variant, chrome) => {
+    const links = [...render(chrome).querySelectorAll<HTMLAnchorElement>('a')];
+
+    expect(links.find((link) => link.textContent.trim() === 'Privacy')?.getAttribute('href')).toBe(
+      '/privacy',
+    );
   });
 
   it('should leave the credit out when none is stored', () => {

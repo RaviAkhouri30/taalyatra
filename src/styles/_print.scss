@@ -1,0 +1,31 @@
+// Printing (0032): the privacy policy's "Download PDF" opens the browser's print window, where
+// "Save as PDF" lives. On paper the site's chrome stays off, and every page prints as dark text on
+// a light page, whatever the theme, so nothing light-on-dark is lost to a printer.
+@use 'tokens' as t;
+
+@media print {
+  app-preview-banner,
+  app-utility-bar,
+  app-header,
+  app-footer,
+  app-promo-badge,
+  app-mobile-action-bar,
+  app-whatsapp-fab,
+  app-toast-host {
+    display: none !important;
+  }
+
+  html,
+  body,
+  body * {
+    color: t.$color-paper-text !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: t.$color-paper !important;
+  }
+}

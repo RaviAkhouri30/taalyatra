@@ -5,4 +5,6 @@ export enum SeoPage {
   Team = 'team',
   Shows = 'shows',
   Achievements = 'achievements',
+  /** The privacy policy (0032). */
+  Privacy = 'privacy',
 }

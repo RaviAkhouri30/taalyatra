@@ -1,12 +1,10 @@
 import { Service, inject } from '@angular/core';
-import { type Observable, catchError, concatMap, from, last, map, of, switchMap } from 'rxjs';
+import { type Observable, catchError, map, of, switchMap } from 'rxjs';
 import { DocumentWriteKind } from '@core/enums/document-write-kind.enum';
 import { type DocumentWrite, IDocumentStore } from '@core/interfaces/i-document-store';
 import { CLOCK } from '@core/tokens/clock.token';
 import { SpeedReportModel, VITALS_COLLECTION, isExpired } from '../models/speed-report.model';
-
-/** Firestore takes at most this many writes in one commit. */
-const COMMIT_LIMIT = 500;
+import { commitInBatches } from './commit-in-batches';
 
 /** Reads the visitors' speed reports for the owner, and keeps the collection small (0012). */
 @Service()
@@ -31,21 +29,11 @@ export class SpeedReportService {
   }
 
   private remove(ids: readonly string[]): Observable<unknown> {
-    if (ids.length === 0) {
-      return of(undefined);
-    }
     const writes = ids.map((id): DocumentWrite => ({
       kind: DocumentWriteKind.Delete,
       path: `${VITALS_COLLECTION}/${id}`,
     }));
-    const commits = Array.from({ length: Math.ceil(writes.length / COMMIT_LIMIT) }, (_, index) =>
-      writes.slice(index * COMMIT_LIMIT, (index + 1) * COMMIT_LIMIT),
-    );
-    return from(commits).pipe(
-      // concatMap: one commit at a time, in order.
-      concatMap((commit) => this.store.commit(commit)),
-      last(),
-      catchError(() => of(undefined)),
-    );
+    // The report doesn't depend on the cleanup working: a failed one is tried again next time.
+    return commitInBatches(this.store, writes).pipe(catchError(() => of(undefined)));
   }
 }

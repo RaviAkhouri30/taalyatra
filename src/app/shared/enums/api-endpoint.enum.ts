@@ -33,6 +33,8 @@ export enum ApiEndpoint {
   PagesTeam = 'pages/team',
   PagesShows = 'pages/shows',
   PagesAchievements = 'pages/achievements',
+  /** The privacy policy's text (0032). */
+  PagesPrivacy = 'pages/privacy',
   PagesAdmin = 'pages/admin',
   /** Site-wide content: brand, contact details, social links, promotion. */
   SiteConfig = 'site/config',

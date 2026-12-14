@@ -7,6 +7,7 @@ import { EditorTab } from '../models/editor-tab.enum';
 import { type IEditorSection } from '../models/i-editor-section';
 import { ACHIEVEMENTS_SECTIONS } from './achievements.sections';
 import { tabSchema } from './editor-tabs';
+import { PRIVACY_SECTIONS } from './privacy.sections';
 import { SHOWS_PAGE_SECTION, TEAM_PAGE_SECTION, VIDEOS_PAGE_SECTION } from './inner-pages.sections';
 
 const pages = fakeDb.pages as unknown as Record<string, Record<string, unknown>>;
@@ -21,6 +22,7 @@ const PAGE_SECTIONS: readonly IEditorSection[] = [
   TEAM_PAGE_SECTION,
   SHOWS_PAGE_SECTION,
   ...ACHIEVEMENTS_SECTIONS,
+  ...PRIVACY_SECTIONS,
 ];
 
 /** The inner pages' own text, editable since 2.11.0 (0028). */
@@ -43,6 +45,7 @@ describe('inner page schemas', () => {
     ContentPath.PagesTeam,
     ContentPath.PagesShows,
     ContentPath.PagesAchievements,
+    ContentPath.PagesPrivacy,
   ])('should leave no part of %s without a field', (path) => {
     const covered = new Set(
       PAGE_SECTIONS.filter((section) => section.path === path).flatMap((section) =>
@@ -60,6 +63,7 @@ describe('inner page schemas', () => {
     ...ACHIEVEMENTS_SECTIONS.map(
       (section) => [section.id, section, AppRoute.Achievements] as const,
     ),
+    ...PRIVACY_SECTIONS.map((section) => [section.id, section, AppRoute.Privacy] as const),
   ])('should preview %s on its own page', (_id, section, page) => {
     expect(section.page).toBe(page);
   });
@@ -80,6 +84,14 @@ describe('inner page schemas', () => {
       'achievements-press',
       'achievements-performances',
       'achievements-cta',
+    ]);
+  });
+
+  it('should give the privacy policy a card for its heading, its contact and its parts (0032)', () => {
+    expect(tabSchema(EditorTab.Privacy)?.sections.map((section) => section.id)).toEqual([
+      'privacy-heading',
+      'privacy-contact',
+      'privacy-parts',
     ]);
   });
 });

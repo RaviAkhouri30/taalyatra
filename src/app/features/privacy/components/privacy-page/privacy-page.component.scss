@@ -1,0 +1,113 @@
+// The privacy policy (0032): one readable column, in the site's type and colours.
+@use 'tokens' as t;
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.policy-sec {
+  padding-top: 20px;
+}
+
+.policy {
+  max-width: 780px;
+}
+
+.policy-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-bottom: 22px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid t.$color-line;
+}
+
+.updated {
+  margin: 10px 0 0;
+  font-size: t.size(14px);
+  color: t.$color-muted-strong;
+}
+
+.download {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+
+  @include bp.down(bp.$phone) {
+    justify-items: start;
+  }
+}
+
+.hint {
+  margin: 0;
+  font-size: t.size(12.5px);
+  color: t.$color-muted-strong;
+}
+
+.part {
+  margin-bottom: 34px;
+
+  h2 {
+    font-size: t.size(26px);
+    font-weight: t.$weight-heading;
+    margin: 0 0 12px;
+  }
+
+  p,
+  li {
+    font-size: t.size(16px);
+    line-height: 1.65;
+    color: t.$color-cream-dim;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+}
+
+.contact address {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 18px 20px;
+  font-style: normal;
+  font-size: t.size(15px);
+  line-height: 1.55;
+  color: t.$color-cream-dim;
+  background: t.$color-surface;
+  border-left: 3px solid t.$color-clay;
+  border-radius: 12px;
+
+  b {
+    color: t.$color-cream;
+  }
+
+  a {
+    color: t.$color-amber;
+    font-weight: 700;
+  }
+}
+
+// The saved PDF is the policy alone: the button and its hint stay on screen.
+@media print {
+  .download {
+    display: none;
+  }
+
+  .policy-bar {
+    border: 0;
+    margin-bottom: 12px;
+  }
+}

@@ -1,7 +1,7 @@
 import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './base.page';
 
-/** Page Object for an inner page (Videos, Team, Shows, Achievements). */
+/** Page Object for an inner page (Videos, Team, Shows, Achievements, Privacy). */
 export class InnerPage extends BasePage {
   public readonly heading: Locator;
   /** The page's sections in order, the hero first. */

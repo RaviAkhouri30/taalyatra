@@ -168,7 +168,10 @@ export const EDITOR_NAV_GROUPS: readonly IEditorNavGroup[] = [
     // The inner pages with nothing on the home page to edit them from (0028); Videos, Team and
     // Shows pages are edited with their home sections.
     label: 'Other pages',
-    links: [tabLink(EditorTab.Achievements, IconName.Star)],
+    links: [
+      tabLink(EditorTab.Achievements, IconName.Star),
+      tabLink(EditorTab.Privacy, IconName.Lock),
+    ],
   },
   {
     label: 'Settings',

@@ -55,6 +55,8 @@ export class FooterComponent {
   });
 
   protected readonly adminRoute = AppRoute.Admin;
+  /** The privacy policy, linked from every page (0032). */
+  protected readonly privacyRoute = AppRoute.Privacy;
   protected readonly homeRoute = AppRoute.Home;
   protected readonly topAnchor = PageAnchor.Top;
 }

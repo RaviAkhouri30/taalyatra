@@ -55,6 +55,12 @@ a {
   color: t.$color-muted-strong;
 }
 
+// Inline, after the credit, on inner pages (0032).
+.privacy {
+  display: inline;
+  padding: 0;
+}
+
 .admin--float {
   display: inline;
   padding: 0;

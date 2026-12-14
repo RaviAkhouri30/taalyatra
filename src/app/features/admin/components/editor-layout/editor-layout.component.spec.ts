@@ -47,6 +47,7 @@ describe('EditorLayoutComponent', () => {
       '/admin/faq',
       '/admin/proposal-form',
       '/admin/achievements',
+      '/admin/privacy',
       '/admin/business',
       '/admin/seo',
       '/admin/contact',

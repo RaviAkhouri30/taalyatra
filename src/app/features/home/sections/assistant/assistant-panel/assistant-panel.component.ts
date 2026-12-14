@@ -9,6 +9,9 @@ import {
 } from '@angular/core';
 import { type FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NgOptimizedImage } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { PRIVACY_LINK_LABEL } from '@shared/constants/privacy.constants';
+import { AppRoute } from '@shared/enums/app-route.enum';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { IconName } from '@shared/enums/icon-name.enum';
 import { AssistantMessagesComponent } from '../assistant-messages/assistant-messages.component';
@@ -34,6 +37,7 @@ export const ASSISTANT_AI_NOTE =
     IconComponent,
     NgOptimizedImage,
     ReactiveFormsModule,
+    RouterLink,
   ],
   templateUrl: './assistant-panel.component.html',
   styleUrl: './assistant-panel.component.scss',
@@ -57,6 +61,9 @@ export class AssistantPanelComponent {
   protected readonly avatarSize = AVATAR_SIZE;
   /** Typed questions may be answered by AI (0025 V7): said whether or not it's turned on. */
   protected readonly aiNote = ASSISTANT_AI_NOTE;
+  /** Where the policy says more about the chat (0032). */
+  protected readonly privacyLabel = PRIVACY_LINK_LABEL;
+  protected readonly privacyRoute = AppRoute.Privacy;
   private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('close');
 
   public constructor() {

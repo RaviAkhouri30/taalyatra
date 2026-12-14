@@ -1,4 +1,11 @@
-import { Lead, LeadStatus, leadStatusLabel, newestFirst, toLeadStatus } from './lead.model';
+import {
+  ANONYMISED_TITLE,
+  Lead,
+  LeadStatus,
+  leadStatusLabel,
+  newestFirst,
+  toLeadStatus,
+} from './lead.model';
 
 describe('Lead', () => {
   const stored = {
@@ -10,6 +17,22 @@ describe('Lead', () => {
     // 18 Nov 2026, 10:30 am in Pune.
     createdAt: { seconds: Date.parse('2026-11-18T05:00:00Z') / 1000 },
   };
+
+  it('should be titled by its name and removable as their details when it has its details', () => {
+    const lead = new Lead('a', stored);
+
+    expect(lead.anonymised).toBe(false);
+    expect(lead.title).toBe('Asha');
+    expect(lead.removing).toBe('Asha’s details');
+  });
+
+  it('should say its details were removed when it was anonymised', () => {
+    const lead = new Lead('a', { ...stored, name: '', anonymisedAt: '2027-12-20T05:00:00.000Z' });
+
+    expect(lead.anonymised).toBe(true);
+    expect(lead.title).toBe(ANONYMISED_TITLE);
+    expect(lead.removing).toBe('this lead');
+  });
 
   it('should read a proposal from before statuses as new', () => {
     const lead = new Lead('a', stored);

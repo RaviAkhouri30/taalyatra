@@ -179,11 +179,8 @@ service cloud.firestore {
       allow read: if canUseArea('leads');
       allow delete: if actsAsOwner();
       allow update: if canUseArea('leads')
-        && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['status', 'statusAt', 'statusBy'])
-        && request.resource.data.status in ['new', 'contacted', 'won', 'lost']
-        && isText(request.resource.data.statusAt, 20, 40)
-        && request.resource.data.get('statusBy', null) == request.auth.token.email;
+        && (isLeadStatusChange(request.resource.data, resource.data)
+            || isLeadAnonymised(request.resource.data, resource.data));
     }
 
     // Anonymous visit counts (0018). A visitor adds one visit: the page arrived on, the kind of
@@ -219,6 +216,27 @@ service cloud.firestore {
     match /vitals/{report} {
       allow create: if isValidVitals(request.resource.data);
       allow read, delete: if canUseArea('visits');
+    }
+
+    // A lead's status, its time and its signer (0018, 0022 D5); nothing the visitor sent.
+    function isLeadStatusChange(data, current) {
+      return data.diff(current).affectedKeys().hasOnly(['status', 'statusAt', 'statusBy'])
+        && data.status in ['new', 'contacted', 'won', 'lost']
+        && isText(data.statusAt, 20, 40)
+        && data.get('statusBy', null) == request.auth.token.email;
+    }
+
+    // A lead's personal details cleared once it is a year old (0032, ADR-0023): the name, phone,
+    // email and message become empty and the time is noted; what it was about stays, so it still
+    // counts. The 365 days mirror LEAD_KEEP_DAYS (lead-retention.ts). A lead with no createdAt
+    // (before 1.8.1) can't be dated, so it is never anonymised here; the owner may remove it.
+    function isLeadAnonymised(data, current) {
+      return current.get('createdAt', null) is timestamp
+        && current.createdAt < request.time - duration.value(365, 'd')
+        && data.diff(current).affectedKeys()
+             .hasOnly(['name', 'phone', 'email', 'message', 'anonymisedAt'])
+        && data.name == '' && data.phone == '' && data.email == '' && data.message == ''
+        && isText(data.anonymisedAt, 20, 40);
     }
 
     // The limits mirror PROPOSAL_MAX_LENGTH (proposal-limits.constants.ts); the rules tests build
@@ -396,7 +414,9 @@ service cloud.firestore {
     // The editor page each inner page's document belongs to (0028).
     function innerPages() {
       return {
-        'videos': 'videos', 'team': 'team', 'shows': 'shows', 'achievements': 'achievements'
+        'videos': 'videos', 'team': 'team', 'shows': 'shows', 'achievements': 'achievements',
+        // 0032: the privacy policy, on its own editor page.
+        'privacy': 'privacy'
       };
     }
 
@@ -415,7 +435,7 @@ service cloud.firestore {
         'home/instagram': 'instagram', 'home/proof': 'testimonials', 'home/faq': 'faq',
         'home/assistant': 'chat',
         'pages/videos': 'videos', 'pages/team': 'team', 'pages/shows': 'shows',
-        'pages/achievements': 'achievements'
+        'pages/achievements': 'achievements', 'pages/privacy': 'privacy'
       };
     }
 
@@ -481,6 +501,7 @@ service cloud.firestore {
         .concat(pathsIfSeen(pages, 'testimonials', ['home/proof']))
         .concat(pathsIfSeen(pages, 'faq', ['home/faq']))
         .concat(pathsIfSeen(pages, 'achievements', ['pages/achievements']))
+        .concat(pathsIfSeen(pages, 'privacy', ['pages/privacy']))
         .concat(pathsIfSeen(pages, 'chat', ['home/assistant']));
     }
 
@@ -510,6 +531,7 @@ service cloud.firestore {
         .concat(pathsIf(pages, 'testimonials', ['home/proof']))
         .concat(pathsIf(pages, 'faq', ['home/faq']))
         .concat(pathsIf(pages, 'achievements', ['pages/achievements']))
+        .concat(pathsIf(pages, 'privacy', ['pages/privacy']))
         .concat(pathsIf(pages, 'chat', ['home/assistant']));
     }
 
@@ -546,7 +568,8 @@ service cloud.firestore {
                                       'drum-circle', 'rhythm-game', 'videos', 'gallery', 'team',
                                       'proposal-form', 'business', 'contact', 'visibility',
                                       'theme', 'philosophy', 'cities', 'how', 'instagram',
-                                      'testimonials', 'faq', 'achievements', 'seo', 'chat'])
+                                      'testimonials', 'faq', 'achievements', 'seo', 'chat',
+                                      'privacy'])
         && data.pages.values().hasOnly(['hidden', 'approval', 'publish'])
         && data.uploads is bool
         && isText(data.addedAt, 20, 40);
@@ -627,10 +650,10 @@ service cloud.firestore {
     // 1,000 evaluated expressions, and those helpers cost several times as many.
     function isValidSeo(seo) {
       return seo is map
-        && seo.keys().hasOnly(['home', 'videos', 'team', 'shows', 'achievements'])
+        && seo.keys().hasOnly(['home', 'videos', 'team', 'shows', 'achievements', 'privacy'])
         && isSeoText(seo.get('home', {})) && isSeoText(seo.get('videos', {}))
         && isSeoText(seo.get('team', {})) && isSeoText(seo.get('shows', {}))
-        && isSeoText(seo.get('achievements', {}));
+        && isSeoText(seo.get('achievements', {})) && isSeoText(seo.get('privacy', {}));
     }
 
     function isSeoText(text) {

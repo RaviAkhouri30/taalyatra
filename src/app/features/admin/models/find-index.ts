@@ -48,6 +48,8 @@ const KEYWORDS: Partial<Record<EditorTab, string>> = {
   [EditorTab.Testimonials]: 'reviews quotes proof clients logos numbers stats',
   [EditorTab.Faq]: 'questions answers help',
   [EditorTab.Achievements]: 'awards honours milestones press articles performances stages numbers',
+  [EditorTab.Privacy]:
+    'privacy policy personal data gdpr dpdp grievance officer rights delete retention legal',
   [EditorTab.Chat]: 'chatbot bot assistant replies answers greeting questions keywords',
   [EditorTab.ProposalForm]: 'enquiry booking form request choices options event types group sizes',
   [EditorTab.Seo]: 'seo google search results title description meta tab link preview whatsapp',

@@ -8,7 +8,7 @@ export const BACKUP_MESSAGES = {
   kept: 'Backup downloaded, and a copy kept in this browser.',
   notKept: 'Backup downloaded. It’s too big to keep a copy in this browser as well.',
   withLeads:
-    'Backup with leads downloaded. It holds customers’ details, so keep it somewhere safe. It isn’t kept in this browser.',
+    'Backup with leads downloaded. It holds customers’ details: keep it somewhere safe and delete it when no longer needed. It isn’t kept in this browser.',
   failed: 'Couldn’t make a backup, so nothing was downloaded. Please try again.',
 } as const;
 

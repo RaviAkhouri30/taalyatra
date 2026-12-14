@@ -1,6 +1,6 @@
 <article class="lc" [attr.aria-labelledby]="'lc-' + lead().id" [attr.data-status]="lead().status">
   <header class="lc-head">
-    <h2 [id]="'lc-' + lead().id">{{ lead().name }}</h2>
+    <h2 [id]="'lc-' + lead().id">{{ lead().title }}</h2>
     <span class="lc-when">{{ lead().received }}</span>
   </header>
   <div class="lc-contact">
@@ -70,8 +70,8 @@
   @if (confirming()) {
     <div class="lc-confirm" role="group" [attr.aria-labelledby]="'lc-confirm-' + lead().id">
       <p [id]="'lc-confirm-' + lead().id">
-        This removes {{ lead().name }}’s details for good. Do it when a customer asks to be
-        forgotten; a backup with leads, or a CSV export, is the only way back.
+        This removes {{ lead().removing }} for good. Do it when a customer asks to be forgotten; a
+        backup with leads, or a CSV export, is the only way back.
       </p>
       <div class="lc-actions">
         <button appButton type="button" [disabled]="busy()" (click)="removeConfirmed.emit()">

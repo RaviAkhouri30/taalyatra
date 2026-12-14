@@ -1,7 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { type FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { IconComponent } from '@shared/components/icon/icon.component';
+import { PRIVACY_LINK_LABEL, PROPOSAL_PRIVACY_NOTE } from '@shared/constants/privacy.constants';
 import { ButtonDirective } from '@shared/directives/button.directive';
+import { AppRoute } from '@shared/enums/app-route.enum';
 import { ButtonVariant } from '@shared/enums/button-variant.enum';
 import { IconName } from '@shared/enums/icon-name.enum';
 import { type IProposalFormCopyDto } from '../i-contact';
@@ -19,7 +22,7 @@ type CheckedField = 'name' | 'phone' | 'email';
  */
 @Component({
   selector: 'app-proposal-form',
-  imports: [ExternalLinkDirective, ButtonDirective, IconComponent, ReactiveFormsModule],
+  imports: [ExternalLinkDirective, ButtonDirective, IconComponent, ReactiveFormsModule, RouterLink],
   templateUrl: './proposal-form.component.html',
   styleUrl: './proposal-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,6 +40,10 @@ export class ProposalFormComponent {
   protected readonly proposalStatus = ProposalStatus;
   /** Stops typing at the same limits the form and `firestore.rules` enforce. */
   protected readonly maxLength = PROPOSAL_MAX_LENGTH;
+  /** What the details are for, and where the policy is (0032): always shown, not editable. */
+  protected readonly privacyNote = PROPOSAL_PRIVACY_NOTE;
+  protected readonly privacyLabel = PRIVACY_LINK_LABEL;
+  protected readonly privacyRoute = AppRoute.Privacy;
   protected readonly sending = computed(() => this.status() === ProposalStatus.Sending);
 
   /** @returns Whether `field`'s error should be shown (invalid after the visitor left it). */

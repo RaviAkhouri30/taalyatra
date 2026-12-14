@@ -13,6 +13,8 @@ const PAGES: readonly {
   { name: 'team', sections: 4 },
   { name: 'shows', sections: 4 },
   { name: 'achievements', sections: 6 },
+  // 0032: the heading, then the whole policy (its parts are sections inside it).
+  { name: 'privacy', sections: 2 },
 ];
 
 test.describe('Inner pages visual', () => {

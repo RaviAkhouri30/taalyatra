@@ -130,6 +130,9 @@
         <p class="note note--error" role="alert">{{ text.failed }}</p>
       }
     }
-    <p class="fineprint">{{ text.finePrint }}</p>
+    <p class="fineprint">
+      {{ text.finePrint }} {{ privacyNote }}
+      <a class="text-decoration-underline" [routerLink]="privacyRoute">{{ privacyLabel }}</a>
+    </p>
   </form>
 </div>

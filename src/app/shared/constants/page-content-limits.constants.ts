@@ -16,6 +16,11 @@ export const PAGE_MAX_LENGTH = {
   url: 500,
   event: 120,
   venue: 120,
+  /** The privacy policy (0032): a section's text, one point, and the contact's address. */
+  privacyText: 1500,
+  privacyPoint: 400,
+  address: 300,
+  email: 254,
 } as const;
 
 /** The most items each inner page's list holds (0028). */
@@ -28,6 +33,9 @@ export const PAGE_MAX_ITEMS = {
   recognition: 8,
   press: 8,
   performances: 12,
+  /** The privacy policy's sections, and the points in one (0032). */
+  privacySections: 16,
+  privacyPoints: 12,
 } as const;
 
 /** The longest title and search description of a page (0028), and the lengths Google shows. */

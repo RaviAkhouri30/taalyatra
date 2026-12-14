@@ -15,6 +15,7 @@ const SEO_PAGES: readonly (readonly [SeoPage, string, ISeoText])[] = [
   [SeoPage.Team, 'Team page', PAGE_META[SeoPage.Team]],
   [SeoPage.Shows, 'Shows page', PAGE_META[SeoPage.Shows]],
   [SeoPage.Achievements, 'Achievements page', PAGE_META[SeoPage.Achievements]],
+  [SeoPage.Privacy, 'Privacy policy', PAGE_META[SeoPage.Privacy]],
 ];
 
 /**
