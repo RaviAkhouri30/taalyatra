@@ -6,6 +6,8 @@ See [docs/versioning.md](docs/versioning.md).
 
 ## [Unreleased]
 
+## [2.17.1] - 2026-12-15
+
 ### Fixed
 
 - **Search engines are pointed at www.taalyatra.in**, not the Azure address: the sitemap, robots.txt, each page's
