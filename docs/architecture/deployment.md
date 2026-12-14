@@ -77,8 +77,8 @@ margin, and 180 for iPhone).
   in parallel with `main.js`;
 - writes `robots.txt` (`/admin` disallowed) and `sitemap.xml` (the public routes).
 
-When the site moves to `taalyatra.in`, change `siteUrl` in `environment.ts` (or set `SITE_URL`
-in CI).
+Since 2.17.1 `siteUrl` is `https://www.taalyatra.in`, where `taalyatra.in` redirects, so search engines index the
+custom domain rather than the Azure address. `SITE_URL` in CI would override it.
 
 **Rollback after 1.7.0:** once published data points at Cloudinary, a 1.6.0 build can't show those images,
 because it has no loader. Rolling back means restoring content from a backup too.
