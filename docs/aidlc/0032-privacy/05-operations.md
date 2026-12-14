@@ -2,6 +2,8 @@
 
 ## Release
 
+- **Merged** to `main` on 2026-12-14 (PRs #73 and #74, with 2.16.1's link fix); the site deploy runs from `main`.
+
 - **Version:** 2.17.0 (MINOR: a feature). If 0031's videos ship first, this becomes 2.18.0.
 - **Order:** merge `fix/0031-new-tab-links` (2.16.1) first; this branch is built on it.
 - `npm run release:minor` after the merge, by the owner (it commits and tags).

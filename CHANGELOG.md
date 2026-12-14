@@ -6,6 +6,8 @@ See [docs/versioning.md](docs/versioning.md).
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-14
+
 ### Added
 
 - **A privacy policy at `/privacy`**, linked from the footer of every page, under the proposal form and from the
