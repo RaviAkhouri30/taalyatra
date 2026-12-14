@@ -30,6 +30,8 @@ export enum ContentPath {
   PagesTeam = 'pages/team',
   PagesShows = 'pages/shows',
   PagesAchievements = 'pages/achievements',
+  /** The privacy policy (0032). */
+  PagesPrivacy = 'pages/privacy',
   Gallery = 'gallery',
   Team = 'team',
   ShowFormats = 'showFormats',

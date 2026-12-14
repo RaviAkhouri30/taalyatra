@@ -6,6 +6,32 @@ See [docs/versioning.md](docs/versioning.md).
 
 ## [Unreleased]
 
+### Added
+
+- **A privacy policy at `/privacy`**, linked from the footer of every page, under the proposal form and from the
+  chat's AI note. It says what the site collects and why, who receives it (Firebase in India, EmailJS, WhatsApp only
+  if chosen, Azure, Groq for the chat, Cloudinary, Google Fonts), that visits are counted without cookies, how long
+  enquiries are kept, visitors' rights and whom to contact (the Grievance Officer). **Download PDF** saves it through
+  the browser's print window. Edit it in the admin under Other pages → Privacy policy; its search title is under
+  Search and sharing.
+- **The proposal form says what the details are for:** "We use these details only to reply about your event", with
+  a link to the policy.
+
+### Changed
+
+- **Leads lose their personal details after 12 months.** When the admin opens, leads older than a year keep what they
+  were about (event, group size, dates, status) but not the name, phone, email or message, so the counts stay. They
+  show as "Details removed after 12 months".
+- The "Include leads" backup now asks for the file to be deleted when it's no longer needed.
+
+## [2.16.1] - 2026-11-28
+
+### Fixed
+
+- **Links to other sites open in a new tab**, so the site stays open behind them: Instagram (the Follow button, the
+  posts, the gallery's link), WhatsApp, YouTube, maps, the social icons, press links and the footer credit. Calls,
+  emails and the site's own pages open as before. Screen readers say that a link opens in a new tab.
+
 ## [2.16.0] - 2026-11-23
 
 ### Added

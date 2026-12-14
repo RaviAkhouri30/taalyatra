@@ -17,11 +17,13 @@ import { IconName } from '@shared/enums/icon-name.enum';
 import { PageAnchor } from '@shared/enums/page-anchor.enum';
 import { type HomeGalleryModel } from './home-gallery.model';
 import { HomeGalleryViewModel } from './home-gallery.view-model';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** Gallery (design `#gallery`): photo tiles that open a full-screen viewer, plus Instagram. */
 @Component({
   selector: 'app-home-gallery',
   imports: [
+    ExternalLinkDirective,
     ButtonDirective,
     IconComponent,
     LightboxComponent,

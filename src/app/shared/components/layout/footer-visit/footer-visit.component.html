@@ -1,5 +1,5 @@
 <p class="eyebrow heading">Visit us</p>
-<a class="fmap" [href]="contact().mapsUrl" [attr.aria-label]="mapLabel()">
+<a class="fmap" [appHref]="contact().mapsUrl" [attr.aria-label]="mapLabel()">
   <svg viewBox="0 0 280 150" role="img" aria-label="Small map showing our location">
     <rect class="fmap-ground" width="280" height="150" />
     <g class="fmap-road" stroke-width="9" fill="none" stroke-linecap="round">
@@ -45,15 +45,15 @@
   </dd>
   <dt>Phone</dt>
   <dd>
-    <a class="inline" [href]="telHref()" [attr.aria-label]="callLabel()">{{ callText() }}</a>
+    <a class="inline" [appHref]="telHref()" [attr.aria-label]="callLabel()">{{ callText() }}</a>
   </dd>
   <dt>Email</dt>
   <dd>
-    <a class="inline" [href]="mailHref()">{{ contact().email }}</a>
+    <a class="inline" [appHref]="mailHref()">{{ contact().email }}</a>
   </dd>
   <dt>Hours</dt>
   <dd>{{ contact().hours }}</dd>
   <dt>Plus code</dt>
   <dd>{{ contact().plusCode }}</dd>
 </dl>
-<a class="directions" [href]="contact().directionsUrl">Get directions</a>
+<a class="directions" [appHref]="contact().directionsUrl">Get directions</a>

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { IconName } from '@shared/enums/icon-name.enum';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /**
  * The call and WhatsApp shortcuts above the chat toggle (design `.fab`), in the floating
@@ -8,7 +9,7 @@ import { IconName } from '@shared/enums/icon-name.enum';
  */
 @Component({
   selector: 'app-contact-fabs',
-  imports: [IconComponent],
+  imports: [ExternalLinkDirective, IconComponent],
   templateUrl: './contact-fabs.component.html',
   styleUrl: './contact-fabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

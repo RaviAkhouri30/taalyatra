@@ -22,6 +22,7 @@ import {
 import { OFFER_SECTIONS } from './offer.sections';
 import { THEME_SECTION } from './theme.sections';
 import { ACHIEVEMENTS_SECTIONS } from './achievements.sections';
+import { PRIVACY_SECTIONS } from './privacy.sections';
 import { SHOWS_PAGE_SECTION, TEAM_PAGE_SECTION, VIDEOS_PAGE_SECTION } from './inner-pages.sections';
 import { SEO_SECTION } from './seo.sections';
 import { CHAT_SECTIONS } from './chat.sections';
@@ -183,6 +184,13 @@ export const EDITOR_TABS: readonly IEditorTabSchema[] = [
     description:
       'The Achievements page: its numbers, milestones, recognition, press, performances and call to action.',
     sections: ACHIEVEMENTS_SECTIONS,
+  },
+  {
+    tab: EditorTab.Privacy,
+    label: 'Privacy policy',
+    description:
+      'The privacy policy: who to contact, what the site collects, who receives it, how long it’s kept and visitors’ rights.',
+    sections: PRIVACY_SECTIONS,
   },
   {
     tab: EditorTab.Business,

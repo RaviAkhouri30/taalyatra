@@ -11,11 +11,12 @@ flowchart TD
   RO -->|"team"| T["TeamPageComponent<br/>page-hero · team-card × n · values · page-cta"]
   RO -->|"shows"| S["ShowsPageComponent<br/>page-hero (+ page-cta) · show-spotlight · show-format-card × n · setups · steps · page-cta"]
   RO -->|"achievements"| A["AchievementsPageComponent<br/>page-hero · stats · milestones · recognition · press · performances · page-cta"]
+  RO -->|"privacy (always on, providePrint)"| PR["PrivacyPageComponent (0032)<br/>page-hero · updated + Download PDF (IPrintService) · contact · parts"]
   RO -->|"videos · team · shows · achievements: pageEnabledGuard (canMatch)"| V
   RO -->|"admin (lazy, layout: Bare)"| AD["AdminShellComponent (noindex)<br/>sign-in · signedOutGuard → SignIn · reset-password → ResetPassword (app-auth-card)"]
   AD -->|"'' · adminGuard"| EL["EditorLayoutComponent<br/>account bar · side panel (What’s new and new-leads markers) · save status (EditorLayoutViewModel)<br/>route providers: IMediaService · IFileService · BackupService"]
   EL --> DB["'' → DashboardComponent<br/>Needs you · Your site · Visitors · News (DashCardComponent, MiniBarsComponent, 2.14.0)"]
-  EL --> EP["one tab per site section (hero · offer · audiences · experiences · shows · drum-circle · rhythm-game · videos · gallery · philosophy · cities · how · team · instagram · testimonials · faq · proposal-form; 2.10.0 added six), the achievements page (2.11.0; Videos, Team and Shows edit their own pages too, and a card on an inner page previews that page) and settings (business · seo · contact · chat · visibility · theme; 2.12.0 added chat and the rest of the proposal form) → EditorPageComponent<br/>(unsavedChangesGuard) · unsaved-changes bar (safety copy, 0016) · cards with appInView · schema-fields · schema-field · preview-frame (PreviewScroller)"]
+  EL --> EP["one tab per site section (hero · offer · audiences · experiences · shows · drum-circle · rhythm-game · videos · gallery · philosophy · cities · how · team · instagram · testimonials · faq · proposal-form; 2.10.0 added six), the achievements page (2.11.0) and the privacy policy (2.17.0; Videos, Team and Shows edit their own pages too, and a card on an inner page previews that page) and settings (business · seo · contact · chat · visibility · theme; 2.12.0 added chat and the rest of the proposal form) → EditorPageComponent<br/>(unsavedChangesGuard) · unsaved-changes bar (safety copy, 0016) · cards with appInView · schema-fields · schema-field · preview-frame (PreviewScroller)"]
   EL --> ML["media → MediaLibraryComponent (MediaManageViewModel)<br/>MediaUploadComponent · MediaCardComponent"]
   EL --> PP["publish → PublishPageComponent<br/>BackupPanelComponent (BackupPanelViewModel, 0016) · PublishHistoryComponent (go back, 0016)"]
   EL --> VS["visits → VisitsPageComponent (VisitsPageViewModel, 0018)<br/>period switch · BarChartComponent × 2 (visits, proposals) · where visitors arrive · devices"]
@@ -39,6 +40,9 @@ so it renders in one pass. Page chrome lives in
 - One **container** component per route. It owns the ViewModel and composes **presentational**
   children, which take signal `input()`s and emit `output()`s and have no injected services.
 - Layout components (`layout/`) such as header, footer and nav sit in the App shell around the outlet.
+- A public link whose address may leave the site uses `[appHref]` (`ExternalLinkDirective`, 2.16.1) instead of
+  `[href]`. Another site's `http(s)` page opens in a new tab with `rel="noopener noreferrer"` and points to the
+  shell's hidden "Opens in a new tab" note. This site's pages, `tel:` and `mailto:` stay in the tab.
 - Update this tree whenever a route or component is added.
 
 ## Image field (1.7.0)

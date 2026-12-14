@@ -458,3 +458,27 @@ sequenceDiagram
     VM-->>O: why, and the box to paste their User UID
   end
 ```
+
+## 16. Leads lose their personal details after 12 months (0032, 2.17.0)
+
+Every admin view that lists or counts leads reads them through `LeadsService.leads()`, which also clears the details of
+leads past `LEAD_KEEP_DAYS` (ADR-0023). The rules accept only that change, and only for a lead over 365 days old.
+
+```mermaid
+sequenceDiagram
+  participant V as Admin view (menu count, dashboard, Leads, Visits)
+  participant L as LeadsService
+  participant S as IDocumentStore
+  participant R as firestore.rules
+  V->>L: leads()
+  L->>S: readAll('proposals')
+  S-->>L: every lead
+  L->>L: isDueForAnonymising(lead, now): older than 366 days, not yet anonymised
+  alt some are due
+    L->>S: commitInBatches(Set: name, phone, email, message = "", anonymisedAt)
+    S->>R: update proposals/{id}
+    R-->>S: isLeadAnonymised: createdAt over 365 days old, only those fields
+    S-->>L: done, or an error that is logged
+  end
+  L-->>V: leads newest first (the cleared ones say "Details removed after 12 months")
+```

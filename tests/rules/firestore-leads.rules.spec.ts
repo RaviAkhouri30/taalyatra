@@ -9,6 +9,7 @@ import {
   getDoc,
   getDocs,
   serverTimestamp,
+  Timestamp,
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
@@ -22,6 +23,12 @@ const DENIED = { code: 'permission-denied' };
 const ADMIN_UID = '5zsz2DlUaja2Ss7wbFTrpiMMROk2';
 
 const STATUS_AT = '2026-11-18T05:00:00.000Z';
+
+const DAY_MS = 86_400_000;
+/** @returns When a lead sent `days` ago arrived. */
+const sentDaysAgo = (days: number): Timestamp => Timestamp.fromMillis(Date.now() - days * DAY_MS);
+/** A lead's personal details, cleared (0032). */
+const CLEARED = { name: '', phone: '', email: '', message: '', anonymisedAt: STATUS_AT };
 
 /** Visit counts and the Leads page (0018). */
 describe('firestore.rules · visits and leads', () => {
@@ -57,6 +64,17 @@ describe('firestore.rules · visits and leads', () => {
       await setDoc(doc(db, 'visits/existing'), { page: '/', device: 'phone' });
       await setDoc(doc(db, 'visitDays/2026-11-17'), day());
       await setDoc(doc(db, 'proposals/existing'), { name: 'Asha', phone: '98200 00000' });
+      const sent = { phone: '98200 00000', email: 'a@x.in', message: 'Hi', eventType: 'Corporate' };
+      await setDoc(doc(db, 'proposals/old'), {
+        ...sent,
+        name: 'Meera',
+        createdAt: sentDaysAgo(400),
+      });
+      await setDoc(doc(db, 'proposals/young'), {
+        ...sent,
+        name: 'Ravi',
+        createdAt: sentDaysAgo(300),
+      });
     });
     // With an email: a lead's status change is signed with it (0022).
     admin = env
@@ -186,6 +204,34 @@ describe('firestore.rules · visits and leads', () => {
         updateDoc(doc(member, 'proposals/existing'), { status: 'won', statusAt: STATUS_AT }),
       ).rejects.toMatchObject(DENIED);
       await expect(deleteDoc(doc(member, 'proposals/existing'))).rejects.toMatchObject(DENIED);
+    });
+  });
+
+  describe('lead retention (0032)', () => {
+    it('should let the admin clear the details of a lead over a year old', async () => {
+      await expect(updateDoc(doc(admin, 'proposals/old'), CLEARED)).resolves.toBeUndefined();
+    });
+
+    it('should refuse to clear the details of a lead under a year old', async () => {
+      await expect(updateDoc(doc(admin, 'proposals/young'), CLEARED)).rejects.toMatchObject(DENIED);
+    });
+
+    it('should refuse to clear a lead that can’t be dated', async () => {
+      await expect(updateDoc(doc(admin, 'proposals/existing'), CLEARED)).rejects.toMatchObject(
+        DENIED,
+      );
+    });
+
+    it.each([
+      ['a detail left in place', { ...CLEARED, phone: '98200 00000' }],
+      ['another field changed with it', { ...CLEARED, eventType: 'Wedding' }],
+      ['no time noted', { name: '', phone: '', email: '', message: '' }],
+    ])('should refuse an anonymise with %s', async (_case, change) => {
+      await expect(updateDoc(doc(admin, 'proposals/old'), change)).rejects.toMatchObject(DENIED);
+    });
+
+    it('should stop another signed-in account clearing a lead', async () => {
+      await expect(updateDoc(doc(member, 'proposals/old'), CLEARED)).rejects.toMatchObject(DENIED);
     });
   });
 });

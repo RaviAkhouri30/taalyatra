@@ -1,13 +1,17 @@
 import { Service, inject } from '@angular/core';
-import { type Observable, Subject, map, tap } from 'rxjs';
+import { type Observable, Subject, catchError, map, of, switchMap, tap } from 'rxjs';
 import { DocumentWriteKind } from '@core/enums/document-write-kind.enum';
-import { IDocumentStore } from '@core/interfaces/i-document-store';
+import { type DocumentWrite, IDocumentStore } from '@core/interfaces/i-document-store';
+import { LoggerService } from '@core/services/logger.service';
 import { CLOCK } from '@core/tokens/clock.token';
+import { anonymisedFields, isDueForAnonymising } from '../models/lead-retention';
 import { LEADS_COLLECTION, Lead, type LeadStatus, newestFirst } from '../models/lead.model';
+import { commitInBatches } from './commit-in-batches';
 
 /**
  * The proposals visitors sent, for the Leads page (0018 V12): read, a status changed, or one
- * removed for good. Nothing else about a lead can change (`firestore.rules`).
+ * removed for good. Reading them also clears the personal details of leads older than 12 months
+ * (0032), as the privacy policy promises. Nothing else about a lead can change (`firestore.rules`).
  */
 @Service()
 export class LeadsService {
@@ -17,17 +21,22 @@ export class LeadsService {
   private readonly changes = new Subject<void>();
   private readonly store = inject(IDocumentStore);
   private readonly clock = inject(CLOCK);
+  private readonly logger = inject(LoggerService);
 
   public constructor() {
     // Assigned here because it reads `changes`, a private field declared after the public one.
     this.changed$ = this.changes.asObservable();
   }
 
-  /** @returns Every lead, newest first. */
+  /** @returns Every lead, newest first, those older than 12 months without their personal details. */
   public leads(): Observable<Lead[]> {
-    return this.store
-      .readAll(LEADS_COLLECTION)
-      .pipe(map((stored) => newestFirst([...stored].map(([id, fields]) => new Lead(id, fields)))));
+    const now = this.clock.now();
+    return this.store.readAll(LEADS_COLLECTION).pipe(
+      map((stored) => [...stored].map(([id, fields]) => new Lead(id, fields))),
+      // switchMap: one read, then its clean-up; the leads show whether or not the clean-up worked.
+      switchMap((leads) => this.anonymiseDue(leads, now)),
+      map(newestFirst),
+    );
   }
 
   /**
@@ -68,5 +77,35 @@ export class LeadsService {
           this.changes.next();
         }),
       );
+  }
+
+  /**
+   * Clears the personal details of the leads past the time they're kept, as one or more commits.
+   * @param leads Every lead, as read.
+   * @param now The current time.
+   * @returns The leads, the cleared ones as stored now; all as read when the clean-up fails.
+   */
+  private anonymiseDue(leads: readonly Lead[], now: Date): Observable<Lead[]> {
+    const cleared = new Map(
+      leads
+        .filter((lead) => isDueForAnonymising(lead, now))
+        .map((lead) => [lead.id, new Lead(lead.id, anonymisedFields(lead, now))] as const),
+    );
+    if (cleared.size === 0) {
+      return of([...leads]);
+    }
+    const writes = [...cleared.values()].map((lead): DocumentWrite => ({
+      kind: DocumentWriteKind.Set,
+      path: `${LEADS_COLLECTION}/${lead.id}`,
+      fields: lead.fields,
+    }));
+    return commitInBatches(this.store, writes).pipe(
+      map(() => leads.map((lead) => cleared.get(lead.id) ?? lead)),
+      // A failed clean-up must not hide the leads: it is tried again the next time they're read.
+      catchError((error: unknown) => {
+        this.logger.error('Old leads could not be anonymised', error);
+        return of([...leads]);
+      }),
+    );
   }
 }

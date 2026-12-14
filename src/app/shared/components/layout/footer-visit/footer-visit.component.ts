@@ -3,11 +3,12 @@ import { CopyTextComponent } from '@shared/components/copy-text/copy-text.compon
 import { type IContactDetails } from '@shared/interfaces/i-contact-details';
 import { type ISiteLabels } from '@shared/interfaces/i-site-config';
 import { toMailtoHref, toTelHref } from '@shared/utils/contact-links.util';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** "Visit us" footer column: map card, business details and a directions link (home page). */
 @Component({
   selector: 'app-footer-visit',
-  imports: [CopyTextComponent],
+  imports: [ExternalLinkDirective, CopyTextComponent],
   templateUrl: './footer-visit.component.html',
   styleUrl: './footer-visit.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

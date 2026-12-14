@@ -58,7 +58,7 @@
           @for (item of page.press.items; track $index) {
             <li>
               @if (item.url) {
-                <a class="pr" [href]="item.url"
+                <a class="pr" [appHref]="item.url"
                   ><b>{{ item.publication }}</b
                   ><span>{{ item.headline }} · {{ item.year }}</span></a
                 >

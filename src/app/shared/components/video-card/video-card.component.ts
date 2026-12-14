@@ -2,6 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { VideoCardVariant } from '@shared/enums/variant.enums';
 import { type IVideoDto } from '@shared/interfaces/i-video';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /**
  * A video thumbnail card linking to the video (home teaser and Videos page). The whole card is
@@ -9,7 +10,7 @@ import { type IVideoDto } from '@shared/interfaces/i-video';
  */
 @Component({
   selector: 'app-video-card',
-  imports: [NgOptimizedImage],
+  imports: [ExternalLinkDirective, NgOptimizedImage],
   templateUrl: './video-card.component.html',
   styleUrl: './video-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

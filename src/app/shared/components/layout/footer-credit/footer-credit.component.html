@@ -1,12 +1,6 @@
 @let line = credit();
 <span class="credit"
   >{{ line.label }}
-  <!-- An external profile: new tab, and no opener or referrer handed to it. -->
-  <a
-    [href]="line.url"
-    target="_blank"
-    rel="noopener noreferrer"
-    [attr.aria-label]="line.linkLabel"
-    >{{ line.name }}</a
-  ></span
+  <!-- An external profile: ExternalLinkDirective opens it in a new tab, with no opener or referrer. -->
+  <a [appHref]="line.url" [attr.aria-label]="line.linkLabel">{{ line.name }}</a></span
 >

@@ -34,7 +34,7 @@ interface Options {
 }
 
 /** Names of the inner pages, each a key of the `innerPages` fixture. */
-export type InnerPageName = 'videos' | 'team' | 'shows' | 'achievements';
+export type InnerPageName = 'videos' | 'team' | 'shows' | 'achievements' | 'privacy';
 
 /** Custom fixtures: page objects plus an accessibility scanner, injected into every spec. */
 interface Fixtures {
@@ -80,6 +80,7 @@ export const test = base.extend<Fixtures & Options>({
       team: new InnerPage(page, '/team'),
       shows: new InnerPage(page, '/shows'),
       achievements: new InnerPage(page, '/achievements'),
+      privacy: new InnerPage(page, '/privacy'),
     });
   },
   axe: async ({ page }, use) => {

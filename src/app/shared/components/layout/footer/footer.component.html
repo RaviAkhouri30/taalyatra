@@ -18,6 +18,7 @@
           <app-footer-credit [credit]="credit" />
         }
         <span class="fbot-links">
+          <a [routerLink]="privacyRoute">Privacy</a>
           <a class="admin" [routerLink]="adminRoute">Admin</a>
           <a [routerLink]="homeRoute" [fragment]="topAnchor">Back to top &uarr;</a>
         </span>
@@ -38,6 +39,7 @@
         @if (site().credit; as credit) {
           · <app-footer-credit [credit]="credit" />
         }
+        · <a class="privacy" [routerLink]="privacyRoute">Privacy</a>
       </p>
     }
   </div>

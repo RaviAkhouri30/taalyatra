@@ -39,6 +39,9 @@ export function toLeadStatus(value: string): LeadStatus | undefined {
 export function leadStatusLabel(status: LeadStatus): string {
   return LEAD_STATUSES.find((entry) => entry.status === status)?.label ?? status;
 }
+/** An anonymised lead's heading (0032). */
+export const ANONYMISED_TITLE = 'Details removed after 12 months';
+
 /** India's country code, for numbers written without one. */
 const INDIA = '91';
 /** A number written without a country code: ten digits, as Indian mobiles are. */
@@ -76,6 +79,12 @@ export class Lead {
   public readonly statusBy: string;
   /** When its status last changed (ISO 8601), or empty. */
   public readonly statusAt: string;
+  /** Its name, phone, email and message were cleared after 12 months (0032). */
+  public readonly anonymised: boolean;
+  /** Its heading on the Leads page: the visitor's name, or that the details are gone. */
+  public readonly title: string;
+  /** What removing it takes away, e.g. "Asha’s details" or "this lead". */
+  public readonly removing: string;
 
   /**
    * @param id The stored document's id.
@@ -105,6 +114,9 @@ export class Lead {
     this.month = this.day && monthOf(this.day);
     this.statusBy = text(fields, 'statusBy');
     this.statusAt = text(fields, 'statusAt');
+    this.anonymised = text(fields, 'anonymisedAt') !== '';
+    this.title = this.anonymised ? ANONYMISED_TITLE : this.name;
+    this.removing = this.anonymised ? 'this lead' : `${this.name}’s details`;
   }
 
   /** The phone's digits with a country code; Indian numbers are often written without one. */

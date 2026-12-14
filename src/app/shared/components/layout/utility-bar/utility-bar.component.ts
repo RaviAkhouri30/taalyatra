@@ -6,11 +6,12 @@ import { IconName } from '@shared/enums/icon-name.enum';
 import { type IContactDetails } from '@shared/interfaces/i-contact-details';
 import { type ISocialLink } from '@shared/interfaces/i-social-link';
 import { toMailtoHref, toTelHref } from '@shared/utils/contact-links.util';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** Thin bar above the header: phone, email, location, social profiles and the admin login. */
 @Component({
   selector: 'app-utility-bar',
-  imports: [IconComponent, RouterLink],
+  imports: [ExternalLinkDirective, IconComponent, RouterLink],
   templateUrl: './utility-bar.component.html',
   styleUrl: './utility-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -44,6 +44,12 @@ export const routes: Routes = [
     loadChildren: () => import('@features/achievements/achievements.routes'),
   },
   {
+    // Always published (0032): the law asks for it, so it has no switch on Show or hide sections.
+    path: 'privacy',
+    data: { [ROUTE_DATA_KEYS.Layout]: PageLayout.Page, [ROUTE_DATA_KEYS.Seo]: SeoPage.Privacy },
+    loadChildren: () => import('@features/privacy/privacy.routes'),
+  },
+  {
     path: 'admin',
     data: { [ROUTE_DATA_KEYS.Layout]: PageLayout.Bare },
     loadChildren: () => import('@features/admin/admin.routes'),

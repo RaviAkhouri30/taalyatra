@@ -1,8 +1,10 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { type Observable, Subject, of, throwError } from 'rxjs';
 import { type IEmailMessage, IEmailService } from '@core/interfaces/i-email-service';
 import { LoggerService } from '@core/services/logger.service';
 import { ApiEndpoint } from '@shared/enums/api-endpoint.enum';
+import { PROPOSAL_PRIVACY_NOTE } from '@shared/constants/privacy.constants';
 import { queryAll, texts } from '@shared/testing/fixtures';
 import { HOME, stubBackend } from '../../testing/home-fixtures';
 import { HomeContactComponent } from './home-contact.component';
@@ -20,6 +22,7 @@ describe('HomeContactComponent', () => {
     const logger = { error: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         backend.provider,
         { provide: IEmailService, useValue: email },
         { provide: ProposalsService, useValue: proposals },
@@ -82,6 +85,14 @@ describe('HomeContactComponent', () => {
       'Opens 9:00 am · +91 92842 76168',
       'contact@taalyatra.in',
     ]);
+  });
+
+  it('should say what the details are for and link the privacy policy under the form', () => {
+    const { element } = render(HOME.contact);
+    const fineprint = element.querySelector('.fineprint');
+
+    expect(fineprint?.textContent).toContain(PROPOSAL_PRIVACY_NOTE);
+    expect(fineprint?.querySelector('a')?.getAttribute('href')).toBe('/privacy');
   });
 
   it('should keep the WhatsApp link in step with the answers', () => {

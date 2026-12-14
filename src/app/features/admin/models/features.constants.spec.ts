@@ -22,6 +22,7 @@ describe('FEATURES', () => {
       AppRoute.Team,
       AppRoute.Shows,
       AppRoute.Achievements,
+      AppRoute.Privacy,
     ];
     for (const feature of FEATURES.filter((entry) => entry.site !== undefined)) {
       const [path, anchor] = (feature.site ?? '').split('#');

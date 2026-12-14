@@ -25,6 +25,8 @@ export enum EditorTab {
   ProposalForm = 'proposal-form',
   /** The Achievements page (0028). */
   Achievements = 'achievements',
+  /** The privacy policy page (0032). */
+  Privacy = 'privacy',
   Business = 'business',
   /** Each page's title and search description (0028). */
   Seo = 'seo',

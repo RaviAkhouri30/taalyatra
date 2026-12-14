@@ -100,7 +100,8 @@ test.describe('Admin features page', () => {
   test('should list every feature with links to see and change it', async ({ editor, page }) => {
     await editor.signIn();
     await page.getByRole('button', { name: 'Help' }).click();
-    await page.getByRole('link', { name: 'Features' }).click();
+    // The Help menu's link: the side panel has one with the same name.
+    await page.getByRole('list', { name: 'Help' }).getByRole('link', { name: 'Features' }).click();
     await expect(editor.heading).toHaveText('Features');
 
     for (const group of ['Home page', 'Every page', 'Admin']) {

@@ -3,6 +3,6 @@
   @if (link.kind === linkKind.Internal) {
     <a [routerLink]="link.route" [fragment]="link.fragment">{{ link.label }}</a>
   } @else {
-    <a [href]="link.href" [attr.aria-label]="link.ariaLabel">{{ link.label }}</a>
+    <a [appHref]="link.href" [attr.aria-label]="link.ariaLabel">{{ link.label }}</a>
   }
 }

@@ -39,7 +39,7 @@ describe('ManagerFormComponent', () => {
     expect(element.querySelector('h2')?.textContent).toBe('Add a manager');
     expect(element.querySelector('.mf-lead')?.textContent).toContain('email them a link');
     expect(element.querySelector('input[formControlName="uid"]')).toBeNull();
-    expect(element.querySelectorAll('.mf-row')).toHaveLength(24);
+    expect(element.querySelectorAll('.mf-row')).toHaveLength(25);
     expect(first?.getAttribute('role')).toBe('radiogroup');
     expect(first?.querySelectorAll('input[type="radio"]')).toHaveLength(3);
     expect(first?.querySelector('input:checked')?.closest('label')?.textContent.trim()).toBe(

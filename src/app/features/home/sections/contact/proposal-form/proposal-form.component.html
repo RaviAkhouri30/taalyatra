@@ -118,7 +118,7 @@
       <button appButton type="submit" [disabled]="sending()">
         {{ sending() ? text.sending : text.submit }}
       </button>
-      <a appButton [variant]="buttonVariant.Ghost" [href]="whatsAppHref()"
+      <a appButton [variant]="buttonVariant.Ghost" [appHref]="whatsAppHref()"
         ><app-icon [name]="whatsAppIcon" [size]="18" /> {{ text.whatsApp }}</a
       >
     </div>
@@ -130,6 +130,9 @@
         <p class="note note--error" role="alert">{{ text.failed }}</p>
       }
     }
-    <p class="fineprint">{{ text.finePrint }}</p>
+    <p class="fineprint">
+      {{ text.finePrint }} {{ privacyNote }}
+      <a class="text-decoration-underline" [routerLink]="privacyRoute">{{ privacyLabel }}</a>
+    </p>
   </form>
 </div>

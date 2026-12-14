@@ -2,7 +2,7 @@
 <aside class="caside" [attr.aria-label]="content.title">
   <p class="asideh">{{ content.title }}</p>
   @for (row of content.rows; track row.href) {
-    <a class="crow" [href]="row.href">
+    <a class="crow" [appHref]="row.href">
       <span class="cico"><app-icon [name]="row.icon" [size]="18" /></span>
       <span class="ctxt"
         ><b>{{ row.title }}</b

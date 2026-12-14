@@ -9,6 +9,7 @@ import { GamePadsComponent } from './game-pads.component';
 import { HomeRhythmGameViewModel } from './home-rhythm-game.view-model';
 import { type RhythmGameModel } from './rhythm-game.model';
 import { WebAudioDrumSound } from './web-audio-drum-sound';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /**
  * Rhythm game (design `#play`): copy the pattern to climb the ranks, or jam freely and record a
@@ -16,7 +17,7 @@ import { WebAudioDrumSound } from './web-audio-drum-sound';
  */
 @Component({
   selector: 'app-home-rhythm-game',
-  imports: [ButtonDirective, GamePadsComponent, RouterLink],
+  imports: [ExternalLinkDirective, ButtonDirective, GamePadsComponent, RouterLink],
   templateUrl: './home-rhythm-game.component.html',
   styleUrl: './home-rhythm-game.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

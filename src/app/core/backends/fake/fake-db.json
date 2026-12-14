@@ -1038,7 +1038,8 @@
         "videos": { "title": "", "description": "" },
         "team": { "title": "", "description": "" },
         "shows": { "title": "", "description": "" },
-        "achievements": { "title": "", "description": "" }
+        "achievements": { "title": "", "description": "" },
+        "privacy": { "title": "", "description": "" }
       }
     },
     "theme": {},
@@ -1360,6 +1361,86 @@
         "primary": "Request a proposal",
         "secondary": "See show formats"
       }
+    },
+    "privacy": {
+      "hero": {
+        "eyebrow": "Privacy",
+        "title": "Your details,",
+        "highlight": "looked after.",
+        "lead": "What Taalyatra Drum Circle collects when you visit this site or ask us for a proposal, why, who receives it, how long we keep it and how to have it removed. Written for India’s Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000."
+      },
+      "updated": "Last updated: 14 December 2026",
+      "download": "Download PDF",
+      "downloadHint": "Opens your browser’s print window: choose “Save as PDF”.",
+      "contact": {
+        "title": "Who we are and how to reach us",
+        "text": "Taalyatra Drum Circle decides how your details are used. Write to our privacy contact (Grievance Officer) about anything in this policy, or to see, correct or delete your details.",
+        "name": "Dinesh Balu Patole",
+        "business": "Taalyatra Drum Circle",
+        "address": "Parmar Square, B106, Kharadi South Main Road, above Habib Saloon, opp. City Pride Theatre, Rakshak Nagar, Kharadi, Pune, Maharashtra 411014",
+        "email": "contact@taalyatra.in"
+      },
+      "sections": [
+        {
+          "heading": "What we collect",
+          "text": "When you ask for a proposal, the form asks for your name, phone number and email address. You can also tell us what you need, the type of event, the experience you’re interested in, the group size, a date and a message.\nThat is all we collect about you. We don’t ask for payment details, ID or anything sensitive, so please don’t put anything sensitive in the message.",
+          "points": []
+        },
+        {
+          "heading": "Why we use it",
+          "text": "Only to reply to your enquiry and plan your event with you: to call, message you on WhatsApp or email you about dates, prices and arrangements. You give us these details by sending the form, for that purpose.\nWe don’t sell or rent your details, we don’t use them for advertising and we don’t add you to a mailing list.",
+          "points": []
+        },
+        {
+          "heading": "Who receives it",
+          "text": "Each of these receives only what it needs to do its job:",
+          "points": [
+            "Our team: only the owner, and the team members the owner gives access, can read enquiries, in our private admin area.",
+            "Google Firebase (Google Cloud) stores your enquiry in our private database, in India (Delhi).",
+            "EmailJS sends your enquiry to our business inbox, contact@taalyatra.in, and our email provider keeps it there.",
+            "WhatsApp (Meta), only if you choose to send your enquiry on WhatsApp. WhatsApp’s own privacy policy then applies.",
+            "Microsoft Azure hosts this website. Like any web host, it sees your internet (IP) address when you visit.",
+            "Groq answers questions typed into the chat on our home page. Groq is based in the United States.",
+            "Cloudinary and Google Fonts deliver the site’s photos and fonts to your browser.",
+            "YouTube and Instagram, only when you open one of our videos or posts. Their own privacy policies then apply."
+          ]
+        },
+        {
+          "heading": "How long we keep it",
+          "text": "We keep the details of an enquiry for 12 months after it arrives. After that, your name, phone number, email address and message are removed automatically. We keep only what the enquiry was about (such as the event type, group size and month), so we can count enquiries over time; that can no longer identify you.\nWe also delete enquiry emails from our inbox within the same 12 months.",
+          "points": []
+        },
+        {
+          "heading": "Visits, cookies and your browser",
+          "text": "We count visits to see which pages are read: the page, the kind of device (phone, tablet or computer), how fast the page loaded and the time. We don’t record who you are. If your browser asks sites not to track you (Do Not Track or Global Privacy Control), we don’t count your visit at all.\nWe don’t use advertising or tracking cookies. The site keeps a few small settings in your browser, such as your best score in the rhythm game and a note that your visit was counted; they stay on your device.",
+          "points": []
+        },
+        {
+          "heading": "The chat assistant",
+          "text": "Questions you type in the chat may be answered by AI (Groq), using only this site’s information. Please don’t type personal details there. We don’t store the conversation. To stop misuse, we count the questions from each internet address in our server’s memory only; it is never saved.",
+          "points": []
+        },
+        {
+          "heading": "Your rights",
+          "text": "You can ask us at any time what details we hold about you, and ask us to correct or delete them. Write to contact@taalyatra.in from the email address you used, or tell us the phone number you gave, so we can find your enquiry. We reply within 30 days.\nIf you aren’t satisfied with our answer, you can complain to the Data Protection Board of India.",
+          "points": []
+        },
+        {
+          "heading": "How we protect it",
+          "text": "Enquiries are kept in a private database that only signed-in members of our team can read, and the connection to this site is encrypted (https). If your details were ever exposed, we would tell you and the authorities as the law requires.",
+          "points": []
+        },
+        {
+          "heading": "Children",
+          "text": "Our events are booked by adults. If you are under 18, please ask a parent or guardian to contact us. If we learn that we have a child’s details without a parent’s consent, we delete them.",
+          "points": []
+        },
+        {
+          "heading": "Changes to this policy",
+          "text": "If we change this policy, we update this page and the date at the top.",
+          "points": []
+        }
+      ]
     },
     "admin": {
       "signIn": {

@@ -9,6 +9,8 @@ export class HomePage extends BasePage {
   public readonly heroHeading: Locator;
   public readonly proposalButton: Locator;
   public readonly gameLink: Locator;
+  public readonly heroWhatsApp: Locator;
+  public readonly heroCall: Locator;
   public readonly stage: Locator;
   public readonly offerSection: Locator;
   public readonly promoBadgeLink: Locator;
@@ -26,6 +28,8 @@ export class HomePage extends BasePage {
     this.heroHeading = page.getByRole('heading', { level: 1 });
     this.proposalButton = page.locator('#top').getByRole('link', { name: 'Request proposal' });
     this.gameLink = page.getByRole('link', { name: 'Play the rhythm game' });
+    this.heroWhatsApp = page.locator('#top').getByRole('link', { name: 'WhatsApp us' });
+    this.heroCall = page.locator('#top').getByRole('link', { name: /^Call/ });
     this.stage = page.getByRole('img', { name: /two hands playing a djembe/ });
     this.offerSection = page.locator('#diwali');
     this.promoBadgeLink = page

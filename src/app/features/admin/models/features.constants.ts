@@ -27,6 +27,16 @@ export const FEATURES: readonly IFeature[] = [
     change: { tab: EditorTab.Achievements },
   },
   {
+    id: 'privacy',
+    group: FeatureGroup.OtherPages,
+    icon: IconName.Lock,
+    title: 'Privacy policy',
+    description:
+      'What the site collects, who receives it, how long it’s kept and whom to contact, linked from every page.',
+    site: AppRoute.Privacy,
+    change: { tab: EditorTab.Privacy },
+  },
+  {
     id: 'whatsapp-call',
     group: FeatureGroup.EveryPage,
     icon: IconName.WhatsApp,

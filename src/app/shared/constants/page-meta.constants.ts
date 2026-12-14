@@ -32,4 +32,9 @@ export const PAGE_META: Readonly<Record<SeoPage, ISeoText>> = {
     description:
       'Milestones, awards, press and notable performances from Taal Yatra’s years of stages, students and sound.',
   },
+  [SeoPage.Privacy]: {
+    title: 'Privacy policy — Taal Yatra',
+    description:
+      'What Taal Yatra collects when you ask for a proposal, who receives it, how long it is kept and how to have it removed.',
+  },
 };

@@ -6,6 +6,7 @@ import { PageHeroComponent } from '@shared/components/page-hero/page-hero.compon
 import { PageCtaSize } from '@shared/enums/variant.enums';
 import { type AchievementsPageModel } from '../../models/achievements-page.model';
 import { AchievementsPageViewModel } from '../../view-models/achievements-page.view-model';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /**
  * Achievements page (design `Achievements.dc.html`): stats, milestones, recognition, press and
@@ -13,7 +14,7 @@ import { AchievementsPageViewModel } from '../../view-models/achievements-page.v
  */
 @Component({
   selector: 'app-achievements-page',
-  imports: [IconComponent, PageCtaComponent, PageHeroComponent],
+  imports: [ExternalLinkDirective, IconComponent, PageCtaComponent, PageHeroComponent],
   templateUrl: './achievements-page.component.html',
   styleUrl: './achievements-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

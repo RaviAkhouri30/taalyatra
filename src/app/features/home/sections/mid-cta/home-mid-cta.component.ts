@@ -5,11 +5,12 @@ import { ButtonDirective } from '@shared/directives/button.directive';
 import { ButtonVariant } from '@shared/enums/button-variant.enum';
 import { HomeMidCtaViewModel } from './home-mid-cta.view-model';
 import { type MidCtaModel } from './mid-cta.model';
+import { ExternalLinkDirective } from '@shared/directives/external-link.directive';
 
 /** Clay call-to-action band between the story and the practical sections. */
 @Component({
   selector: 'app-home-mid-cta',
-  imports: [ButtonDirective, RouterLink],
+  imports: [ExternalLinkDirective, ButtonDirective, RouterLink],
   templateUrl: './home-mid-cta.component.html',
   styleUrl: './home-mid-cta.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
