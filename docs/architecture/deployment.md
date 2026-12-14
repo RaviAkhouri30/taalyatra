@@ -10,8 +10,10 @@
 **Firestore:** Native mode, project `taal-yatra`, location `asia-south2` (Delhi). The location
 can't be changed.
 
-**Site addresses:** `https://calm-mud-0ca950310.4.azurestaticapps.net` (Azure default) and
-`taalyatra.in` (custom domain). Both are Firebase Auth authorized domains. PR preview environments
+**Site addresses:** `https://www.taalyatra.in` (the site; `taalyatra.in` redirects there) and
+`https://calm-mud-0ca950310.4.azurestaticapps.net` (Azure default). Firebase Auth's authorized domains are
+`taalyatra.in` and `www.taalyatra.in` (checked 2026-12-15), besides Firebase's own; the Azure default address isn't,
+so a reset email's "continue" link works only on the custom domain. PR preview environments
 get their own `calm-mud-0ca950310-<n>.4.azurestaticapps.net` addresses, which aren't authorized
 (Firebase has no wildcards). Email/password sign-in still works there; only the reset email's
 "continue" link needs an authorized domain.
