@@ -6,6 +6,10 @@ See [docs/versioning.md](docs/versioning.md).
 
 ## [Unreleased]
 
+## [2.17.2] - 2026-12-15
+
+No changes: the version number only, from a repeated release of 2.17.1.
+
 ## [2.17.1] - 2026-12-15
 
 ### Fixed
