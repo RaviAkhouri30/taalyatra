@@ -5,7 +5,8 @@ import { type IAppEnvironment } from '@core/interfaces/i-app-environment';
 export const environment: IAppEnvironment = {
   production: true,
   backend: BackendType.Firebase,
-  siteUrl: 'https://calm-mud-0ca950310.4.azurestaticapps.net',
+  // The custom domain (taalyatra.in redirects here): canonical links, sharing tags and the sitemap.
+  siteUrl: 'https://www.taalyatra.in',
   apiBaseUrl: '',
   requestTimeoutMs: 60_000,
   firebase: null,

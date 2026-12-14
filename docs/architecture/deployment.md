@@ -10,8 +10,10 @@
 **Firestore:** Native mode, project `taal-yatra`, location `asia-south2` (Delhi). The location
 can't be changed.
 
-**Site addresses:** `https://calm-mud-0ca950310.4.azurestaticapps.net` (Azure default) and
-`taalyatra.in` (custom domain). Both are Firebase Auth authorized domains. PR preview environments
+**Site addresses:** `https://www.taalyatra.in` (the site; `taalyatra.in` redirects there) and
+`https://calm-mud-0ca950310.4.azurestaticapps.net` (Azure default). Firebase Auth's authorized domains are
+`taalyatra.in` and `www.taalyatra.in` (checked 2026-12-15), besides Firebase's own; the Azure default address isn't,
+so a reset email's "continue" link works only on the custom domain. PR preview environments
 get their own `calm-mud-0ca950310-<n>.4.azurestaticapps.net` addresses, which aren't authorized
 (Firebase has no wildcards). Email/password sign-in still works there; only the reset email's
 "continue" link needs an authorized domain.
@@ -77,8 +79,8 @@ margin, and 180 for iPhone).
   in parallel with `main.js`;
 - writes `robots.txt` (`/admin` disallowed) and `sitemap.xml` (the public routes).
 
-When the site moves to `taalyatra.in`, change `siteUrl` in `environment.ts` (or set `SITE_URL`
-in CI).
+Since 2.17.1 `siteUrl` is `https://www.taalyatra.in`, where `taalyatra.in` redirects, so search engines index the
+custom domain rather than the Azure address. `SITE_URL` in CI would override it.
 
 **Rollback after 1.7.0:** once published data points at Cloudinary, a 1.6.0 build can't show those images,
 because it has no loader. Rolling back means restoring content from a backup too.

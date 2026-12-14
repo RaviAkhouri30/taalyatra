@@ -6,6 +6,11 @@ See [docs/versioning.md](docs/versioning.md).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Search engines are pointed at www.taalyatra.in**, not the Azure address: the sitemap, robots.txt, each page's
+  canonical link and its sharing preview now use the site's own domain.
+
 ## [2.17.0] - 2026-12-14
 
 ### Added
