@@ -1397,22 +1397,22 @@
           "points": [
             "Our team: only the owner, and the team members the owner gives access, can read enquiries, in our private admin area.",
             "Google Firebase (Google Cloud) stores your enquiry in our private database, in India (Delhi).",
-            "EmailJS sends your enquiry to our business inbox, contact@taalyatra.in, and our email provider keeps it there.",
+            "EmailJS sends your enquiry to our business inbox, contact@taalyatra.in, where our email provider keeps it, and sends you an automatic confirmation email.",
             "WhatsApp (Meta), only if you choose to send your enquiry on WhatsApp. WhatsApp’s own privacy policy then applies.",
             "Microsoft Azure hosts this website. Like any web host, it sees your internet (IP) address when you visit.",
             "Groq answers questions typed into the chat on our home page. Groq is based in the United States.",
             "Cloudinary and Google Fonts deliver the site’s photos and fonts to your browser.",
-            "YouTube and Instagram, only when you open one of our videos or posts. Their own privacy policies then apply."
+            "YouTube and Instagram: some of our video pictures load from YouTube when you visit, and opening one of our videos or posts takes you to YouTube or Instagram. Their own privacy policies apply."
           ]
         },
         {
           "heading": "How long we keep it",
-          "text": "We keep the details of an enquiry for 12 months after it arrives. After that, your name, phone number, email address and message are removed automatically. We keep only what the enquiry was about (such as the event type, group size and month), so we can count enquiries over time; that can no longer identify you.\nWe also delete enquiry emails from our inbox within the same 12 months.",
+          "text": "We keep the details of an enquiry for 12 months after it arrives. After that, your name, phone number, email address and message are removed automatically. We keep only what the enquiry was about (such as the event type, group size and month), so we can count enquiries over time; that can no longer identify you.\nWe also delete enquiry emails from our inbox once they’re no longer needed.",
           "points": []
         },
         {
           "heading": "Visits, cookies and your browser",
-          "text": "We count visits to see which pages are read: the page, the kind of device (phone, tablet or computer), how fast the page loaded and the time. We don’t record who you are. If your browser asks sites not to track you (Do Not Track or Global Privacy Control), we don’t count your visit at all.\nWe don’t use advertising or tracking cookies. The site keeps a few small settings in your browser, such as your best score in the rhythm game and a note that your visit was counted; they stay on your device.",
+          "text": "We count visits to see which pages are read: the page, the kind of device (phone, tablet or computer), the kind of connection (such as 4G), how fast the page loaded and the time. We don’t record who you are. If your browser asks sites not to track you (Do Not Track or Global Privacy Control), we don’t count your visit at all.\nWe don’t use advertising or tracking cookies. The site keeps a few small settings in your browser, such as your best score in the rhythm game and a note that your visit was counted; they stay on your device.",
           "points": []
         },
         {
@@ -1422,7 +1422,7 @@
         },
         {
           "heading": "Your rights",
-          "text": "You can ask us at any time what details we hold about you, and ask us to correct or delete them. Write to contact@taalyatra.in from the email address you used, or tell us the phone number you gave, so we can find your enquiry. We reply within 30 days.\nIf you aren’t satisfied with our answer, you can complain to the Data Protection Board of India.",
+          "text": "You can ask us at any time what details we hold about you, and ask us to correct or delete them. Write to contact@taalyatra.in from the email address you used, or tell us the phone number you gave, so we can find your enquiry. We reply as soon as we can, and within 90 days at the latest.\nIf you aren’t satisfied with our answer, you can complain to the Data Protection Board of India.",
           "points": []
         },
         {

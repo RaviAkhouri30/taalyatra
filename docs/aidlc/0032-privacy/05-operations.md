@@ -18,9 +18,10 @@
 
 ## Owner's standing tasks (the policy promises them)
 
-- **Inbox:** delete enquiry emails older than 12 months from contact@taalyatra.in, e.g. on the first of each month.
+- **Inbox:** delete enquiry emails from contact@taalyatra.in once they're no longer needed, e.g. a monthly clear-out.
 - **Files:** delete backups with leads and CSV exports when no longer needed.
-- **Requests:** answer a request to see, correct or delete details within 30 days; remove the lead on the Leads page.
+- **Requests:** answer a request to see, correct or delete details as soon as possible and within 90 days (the
+  longest the DPDP Rules allow); remove the lead on the Leads page.
 - **Changes:** when a service changes (a new email provider, analytics, payments), update the policy and its date.
 
 ## Monitoring
